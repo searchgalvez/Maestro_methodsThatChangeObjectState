@@ -1,0 +1,30 @@
+class Player:
+    def __init__(self, name, hp, xp):
+        self.name = name
+        self.hp = hp
+        self.xp = xp
+
+    def show_status(self):
+        """Return a text line with the player's current  status."""
+        return f"{self.name} has {self.hp} HP and {self.xp} XP"
+
+    def take_damage(self, damage):
+        """Player loses health when hit"""
+        self.hp -= damage
+        if self.hp < 0:
+            self.hp = 0
+        return f"{self.name} took {damage} damage!"
+
+    def kill_enemy(self):
+        """Player gains XP and restores HP when enemy is killed"""
+        self.xp += 10
+        self.hp = 100
+        return f"{self.name} defeated an enemy! +10 XP, HP restored to 100."
+
+player = Player("Hero", 100, 0)
+
+print(player.show_status())
+print(player.take_damage(30))
+print(player.show_status())
+print(player.kill_enemy())
+print(player.show_status())
